@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Service | Service finder</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-header__home" href="/">Service finder</a>
+    </header>
+    <main class="service">
+      <a class="back-link" id="back-link" href="/search.html">← Back to results</a>
+      <p id="service-message" aria-live="polite">Loading…</p>
+
+      <article id="service" hidden>
+        <h1 id="service-name"></h1>
+        <p class="service__meta" id="service-meta"></p>
+        <p class="service__description" id="service-description"></p>
+
+        <div class="service__contact" id="service-contact"></div>
+
+        <dl class="service__details" id="service-details"></dl>
+      </article>
+    </main>
+    <script type="module" src="/src/service/main.js"></script>
+  </body>
+</html>

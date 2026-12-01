@@ -1,0 +1,344 @@
+/* Shared styles for every page. The Nova theme (instantsearch.css) styles the InstantSearch widgets.
+   Colours follow the training repo (aseb-certification): the browser's own page and text colours
+   (Canvas and CanvasText), so every page follows the system's light or dark mode like Nova does.
+   Secondary text is faded with opacity rather than given a colour of its own */
+
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  --page-max-width: 1080px;
+  --border: color-mix(in srgb, CanvasText 20%, transparent);
+  --tag-background: color-mix(in srgb, CanvasText 8%, transparent);
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 1.75rem;
+  line-height: 1.25;
+}
+
+.error {
+  margin: 16px;
+  padding: 12px 16px;
+  border: 1px solid #d33;
+  border-radius: 6px;
+  color: #d33;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+
+.site-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header__home {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ── Home ───────────────────────────────────────────────── */
+
+.home {
+  max-width: 640px;
+  padding-top: 64px;
+}
+
+.home__intro {
+  margin: 0 0 24px;
+  opacity: 0.8;
+}
+
+.home__browse {
+  margin-top: 16px;
+}
+
+.home__note {
+  margin-top: 48px;
+  font-size: 0.875rem;
+  opacity: 0.7;
+}
+
+.suggestion {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  cursor: pointer;
+}
+
+.suggestion__meta {
+  font-size: 0.8125rem;
+  opacity: 0.7;
+}
+
+/* ── Search page ────────────────────────────────────────── */
+
+.search-layout {
+  display: grid;
+  /* minmax(0, 1fr) stops wide content (like pagination) stretching the column past the page */
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 32px;
+  margin-top: 24px;
+}
+
+@media (max-width: 720px) {
+  .search-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.search-filters section + section {
+  margin-top: 24px;
+}
+
+.search-filters h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+#clear-refinements {
+  margin-top: 24px;
+}
+
+.search-results__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+#current-refinements,
+#hits,
+#pagination {
+  margin-top: 16px;
+}
+
+/* Let page links and selected filters wrap on narrow screens */
+.ais-Pagination .ais-Pagination-list,
+.ais-CurrentRefinements-item {
+  flex-wrap: wrap;
+}
+
+.ais-CurrentRefinements-item {
+  gap: 6px 8px;
+  max-width: 100%;
+}
+
+.ais-CurrentRefinements-category {
+  margin-left: 0;
+}
+
+/* One result per row */
+.ais-Hits-list {
+  grid-template-columns: 1fr;
+}
+
+.ais-Hits-item {
+  padding: 16px;
+}
+
+.service-hit {
+  width: 100%;
+}
+
+.service-hit__title {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.service-hit__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.service-hit__title a:hover,
+.service-hit__title a:focus-visible {
+  text-decoration: underline;
+}
+
+.service-hit__meta {
+  margin: 2px 0 0;
+  font-size: 0.875rem;
+  opacity: 0.7;
+}
+
+.service-hit__badge {
+  margin-right: 6px;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+
+.service-hit__description {
+  margin: 8px 0 0;
+  font-size: 0.9375rem;
+}
+
+.service-hit__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-hit__tags li {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--tag-background);
+  font-size: 0.75rem;
+}
+
+/* Cancer types stand out in Nova's primary colour, which Nova adjusts for dark mode */
+.service-hit__tags .service-hit__tag--cancer {
+  background: rgba(var(--ais-primary-color-rgb), 0.15);
+}
+
+/* ── Custom widget: location and cancer ─────────────────── */
+
+.location-and-cancer label[for='postcode'] {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.875rem;
+}
+
+.location-and-cancer__postcode-row {
+  display: flex;
+  gap: 8px;
+}
+
+.location-and-cancer__postcode-row input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+}
+
+.location-and-cancer__postcode-row button,
+.location-and-cancer__clear {
+  padding: 0 12px;
+  border: 1px solid currentColor;
+  border-radius: var(--ais-border-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.location-and-cancer__message {
+  min-height: 1.25em;
+  margin: 6px 0 0;
+  font-size: 0.8125rem;
+  opacity: 0.7;
+}
+
+.location-and-cancer fieldset {
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.location-and-cancer legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* 31 cancer types: scroll inside the list rather than pushing every other filter down */
+[data-list='cancerTypes'] .location-and-cancer__list {
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.location-and-cancer__empty {
+  margin: 0;
+  font-size: 0.8125rem;
+  opacity: 0.7;
+}
+
+.location-and-cancer__clear {
+  margin-top: 12px;
+  padding: 6px 12px;
+}
+
+/* ── Service page ───────────────────────────────────────── */
+
+.service {
+  max-width: 760px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.service__meta {
+  margin: -8px 0 16px;
+  opacity: 0.7;
+}
+
+.service__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+/* The page's text and background colours swapped, as the training repo's Add to cart button,
+   so it stands out in light and dark mode */
+.button {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background-color: CanvasText;
+  color: Canvas;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  opacity: 0.85;
+}
+
+.service__details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 24px;
+  margin: 0;
+}
+
+.service__details dt {
+  font-weight: 600;
+}
+
+.service__details dd {
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .service__details {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .service__details dd {
+    margin-bottom: 10px;
+  }
+}

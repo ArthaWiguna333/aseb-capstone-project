@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Find cancer support services | Service finder</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-header__home" href="/">Service finder</a>
+    </header>
+    <main>
+      <h1>Find cancer support services</h1>
+      <div id="searchbox"></div>
+
+      <div class="search-layout">
+        <aside class="search-filters">
+          <section>
+            <h2>Location and cancer</h2>
+            <div id="location-and-cancer"></div>
+          </section>
+          <section>
+            <h2>Type of support</h2>
+            <div id="services-list"></div>
+          </section>
+          <section>
+            <h2>How it's delivered</h2>
+            <div id="delivery-list"></div>
+          </section>
+          <section>
+            <h2>Cost</h2>
+            <div id="cost-list"></div>
+          </section>
+          <div id="clear-refinements"></div>
+        </aside>
+
+        <section class="search-results" aria-label="Results">
+          <div class="search-results__bar">
+            <div id="stats"></div>
+            <div id="sort-by"></div>
+          </div>
+          <div id="current-refinements"></div>
+          <div id="hits"></div>
+          <div id="pagination"></div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/search/main.js"></script>
+  </body>
+</html>
